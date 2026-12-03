@@ -9,6 +9,9 @@ description = "QuickJS bindings for rquickjs"
 keywords = ["quickjs", "ecmascript", "javascript", "es6", "es2020"]
 categories = ["external-ffi-bindings"]
 repository = "https://github.com/DelSkayn/rquickjs.git"
+# embedded-browser patch: the build exports `source_hash` (DEP_QUICKJS_SOURCE_HASH), which
+# identifies the bytecode this build reads and writes.
+links = "quickjs"
 
 [build-dependencies]
 cc = "1"

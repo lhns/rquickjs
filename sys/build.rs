@@ -259,6 +259,19 @@ fn main() {
         builder.define(name, *value);
     }
 
+    // embedded-browser patch: what the bytecode format depends on (the C sources, the
+    // defines, the target), for dependents that keep bytecode across runs.
+    {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        for file in source_files.iter().chain(header_files.iter()) {
+            fs::read(out_dir.join(file)).expect("copied source").hash(&mut h);
+        }
+        defines.hash(&mut h);
+        env::var("TARGET").unwrap_or_default().hash(&mut h);
+        println!("cargo:source_hash={:016x}", h.finish());
+    }
+
     for src in &source_files {
         builder.file(out_dir.join(src));
     }
