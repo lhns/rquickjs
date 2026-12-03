@@ -151,6 +151,10 @@ fn main() {
     #[cfg(feature = "lazy-functions")]
     defines.push(("QJS_LAZY_FUNCTIONS".into(), None));
 
+    // embedded-browser patch: arena blocks without a header (quickjs.h, JS_SetArenaPageFunctions).
+    #[cfg(feature = "compact-arena")]
+    defines.push(("QJS_COMPACT_ARENA".into(), None));
+
     let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap();
     let target_env = env::var("CARGO_CFG_TARGET_ENV").unwrap();
 
@@ -224,6 +228,8 @@ fn main() {
     }
 
     for file in source_files.iter().chain(header_files.iter()) {
+        // embedded-browser patch: rebuild when a path dependency's C changes.
+        println!("cargo:rerun-if-changed={}", src_dir.join(file).display());
         fs::copy(src_dir.join(file), out_dir.join(file))
             .expect("Unable to copy source; try 'git submodule update --init'");
     }

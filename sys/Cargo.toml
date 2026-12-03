@@ -52,3 +52,7 @@ disable-assertions = []
 
 # embedded-browser patch: lazy function bodies (QJS_LAZY_FUNCTIONS in the lhns/quickjs-ng fork)
 lazy-functions = []
+
+# embedded-browser patch: arena blocks without a header (QJS_COMPACT_ARENA in the lhns/quickjs-ng
+# fork); pages come from JS_SetArenaPageFunctions
+compact-arena = []
