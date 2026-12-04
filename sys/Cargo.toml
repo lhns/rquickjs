@@ -56,3 +56,6 @@ lazy-functions = []
 # embedded-browser patch: arena blocks without a header (QJS_COMPACT_ARENA in the lhns/quickjs-ng
 # fork); pages come from JS_SetArenaPageFunctions
 compact-arena = []
+
+# embedded-browser patch: code memory census (QJS_CODE_CENSUS in the lhns/quickjs-ng fork), off by default
+code-census = []

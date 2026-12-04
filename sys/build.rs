@@ -155,6 +155,10 @@ fn main() {
     #[cfg(feature = "compact-arena")]
     defines.push(("QJS_COMPACT_ARENA".into(), None));
 
+    // embedded-browser patch: code memory census (quickjs.h, JS_ComputeCodeCensus); measurement only.
+    #[cfg(feature = "code-census")]
+    defines.push(("QJS_CODE_CENSUS".into(), None));
+
     let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap();
     let target_env = env::var("CARGO_CFG_TARGET_ENV").unwrap();
 
