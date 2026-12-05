@@ -59,3 +59,7 @@ compact-arena = []
 
 # embedded-browser patch: code memory census (QJS_CODE_CENSUS in the lhns/quickjs-ng fork), off by default
 code-census = []
+
+# embedded-browser patch: each lazy function body carries the atoms it uses (QJS_LAZY_RECORD_ATOMS in
+# the lhns/quickjs-ng fork), off by default
+lazy-record-atoms = ["lazy-functions"]

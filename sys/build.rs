@@ -159,6 +159,10 @@ fn main() {
     #[cfg(feature = "code-census")]
     defines.push(("QJS_CODE_CENSUS".into(), None));
 
+    // embedded-browser patch: atoms in the function record (quickjs.c, QJS_LAZY_RECORD_ATOMS).
+    #[cfg(feature = "lazy-record-atoms")]
+    defines.push(("QJS_LAZY_RECORD_ATOMS".into(), None));
+
     let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap();
     let target_env = env::var("CARGO_CFG_TARGET_ENV").unwrap();
 
